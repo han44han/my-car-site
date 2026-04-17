@@ -1,0 +1,121 @@
+cta { background: linear-gradient(135deg, #1a3a6b, #0d1f3c); padding: 60px 25px; text-align: center; }
+    .cta h2 { font-size: 30px; margin-bottom: 15px; }
+    .cta p { color: #aac4e0; margin-bottom: 30px; }
+    .user-nav { display: none; }
+    footer { background: #0d1f3c; padding: 20px; text-align: center; color: #aac4e0; font-size: 14px; border-top: 1px solid #1a3a6b; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+      <div class="logo-icon">🔧</div>
+      <span>Fix<em>NEURO</em></span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="login.html">دخول</a>
+      <a href="register.html" class="btn-nav">ابدأ مجاناً</a>
+    </div>
+    <div class="nav-links user-nav" id="userNav">
+      <a href="car.html">🚗 سيارتي</a>
+      <a href="dia.html">🔍 تشخيص</a>
+      <a href="map.html">📍 الورش</a>
+      <a href="reports.html">📋 التقارير</a>
+      <a href="#" onclick="logout()" style="color:#ff8080;">خروج</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-badge">🔧 منصة تشخيص أعطال السيارات الذكية</div>
+    <h1>اعرف سبب عطل سيارتك<br><span>قبل الورشة</span></h1>
+    <p>أدخل أعراض العطل واحصل على الأسباب المحتملة والحلول فوراً، مع خريطة تفاعلية لأقرب ورش الصيانة الموثوقة</p>
+    <div class="hero-btns">
+      <a href="register.html" class="btn-primary">ابدأ التشخيص الآن</a>
+      <a href="dia.html" class="btn-secondary">جرّب مجاناً</a>
+    </div>
+  </div>
+
+  <div class="features">
+    <h2>لماذا FixNeuro؟</h2>
+    <div class="features-grid">
+      <a href="dia.html" class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>تشخيص دقيق بالذكاء الاصطناعي</h3>
+        <p>يحلل الأعراض ويقارنها بقاعدة بيانات ضخمة من الأعطال</p>
+      </a>
+      <a href="map.html" class="feature-card">
+        <div class="feature-icon">📍</div>
+        <h3>خريطة الورش الموثوقة</h3>
+        <p>اعثر على أقرب ورشة صيانة أو محطة وقود بضغطة واحدة</p>
+      </a>
+      <a href="car.html" class="feature-card">
+        <div class="feature-icon">🚗</div>
+        <h3>إدارة سيارتك</h3>
+        <p>سجّل بيانات سيارتك واحتفظ بسجل كامل لصيانتها</p>
+      </a>
+      <a href="reports.html" class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>تقارير مفصلة</h3>
+        <p>احتفظ بسجل كامل لصيانة سيارتك وتقاريرها الفنية</p>
+      </a>
+    </div>
+  </div>
+
+  <div class="how">
+    <h2>٤ خطوات بسيطة</h2>
+    <p>من إدخال الأعراض حتى الوصول لأقرب ورشة، كل شيء في دقائق</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">١</div>
+        <h3>سجّل سيارتك</h3>
+        <p>أنشئ حسابك وأضف بيانات سيارتك</p>
+      </div>
+      <div class="step">
+        <div class="step-num">٢</div>
+        <h3>اختر الأعراض</h3>
+        <p>حدد الأعراض التي تلاحظها على سيارتك</p>
+      </div>
+      <div class="step">
+        <div class="step-num">٣</div>
+        <h3>احصل على التشخيص</h3>
+        <p>استعرض الأسباب المحتملة والحلول فوراً</p>
+      </div>
+      <div class="step">
+        <div class="step-num">٤</div>
+        <h3>اعثر على ورشة</h3>
+        <p>اختر أقرب ورشة موثوقة وتواصل معها</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h2>جاهز تعرف سبب عطل سيارتك؟</h2>
+    <p>سجّل الآن مجاناً وابدأ التشخيص في دقائق</p>
+    <a href="register.html" class="btn-primary">ابدأ الآن مجاناً</a>
+  </div>
+
+  <footer>
+    <p>© 2025 FixNeuro - Car Doctor. جميع الحقوق محفوظة</p>
+  </footer>
+
+  <script type="module">
+    import { supabase } from './database.js'
+
+    async function checkUser() {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (user) {
+        document.getElementById('navLinks').style.display = 'none'
+        document.getElementById('userNav').style.display = 'flex'
+      }
+    }
+
+    window.logout = async function() {
+      await supabase.auth.signOut()
+      window.location.reload()
+    }
+
+    checkUser()
+  </script>
+
+</body>
+</html>
